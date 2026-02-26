@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+<style>
+body{background:linear-gradient(135deg,#2193b0,#6dd5ed);font-family:Arial;text-align:center;padding-top:50px;color:white;}
+.box{background:white;color:black;width:350px;margin:auto;padding:20px;border-radius:15px;}
+input{padding:8px;width:70%;}
+button{padding:8px 15px;background:#2193b0;border:none;color:white;border-radius:5px;}
+</style>
+</head>
+<body>
+<h1>Weather App</h1>
+<div class="box">
+<form method="POST">
+<input type="text" name="city" required>
+<button type="submit">Check</button>
+</form>
+{% if weather %}
+{% if weather == "City not found" %}
+<p>{{ weather }}</p>
+{% else %}
+<h3>{{ weather.city }}</h3>
+<p>Temperature: {{ weather.temp }}°C</p>
+<p>{{ weather.description }}</p>
+{% endif %}
+{% endif %}
+</div>
+</body>
+</html>
